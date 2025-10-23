@@ -30,7 +30,7 @@ __all__ = ['MarkupTemplate']
 __docformat__ = 'restructuredtext en'
 
 
-class MarkupTemplate(Template):
+class MarkupTemplate():
     """Implementation of the template language for XML-based templates.
     
     >>> tmpl = MarkupTemplate('''<ul xmlns:py="http://genshi.edgewall.org/">
