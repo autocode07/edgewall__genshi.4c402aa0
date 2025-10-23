@@ -140,7 +140,7 @@ class XMLParser(object):
 
     def parse(self):
         """Generator that parses the XML source, yielding markup events.
-        
+    
         :return: a markup event stream
         :raises ParseError: if the XML text is not well formed
         """
@@ -150,7 +150,6 @@ class XMLParser(object):
                 done = False
                 while 1:
                     while not done and len(self._queue) == 0:
-                        data = self.source.read(bufsize)
                         if not data: # end of data
                             if hasattr(self, 'expat'):
                                 self.expat.Parse('', True)
@@ -158,7 +157,7 @@ class XMLParser(object):
                             done = True
                         else:
                             if isinstance(data, six.text_type):
-                                data = data.encode('utf-8')
+                                pass
                             self.expat.Parse(data, False)
                     for event in self._queue:
                         yield event
@@ -166,7 +165,6 @@ class XMLParser(object):
                     if done:
                         break
             except expat.ExpatError as e:
-                msg = str(e)
                 raise ParseError(msg, self.filename, e.lineno, e.offset)
         return Stream(_generate()).filter(_coalesce)
 
