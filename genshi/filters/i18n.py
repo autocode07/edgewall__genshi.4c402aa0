@@ -1167,7 +1167,7 @@ class MessageBuffer(object):
 
         def yield_parts(string):
             for idx, part in enumerate(regex.split(string)):
-                if idx % 2:
+                if idx / 2:
                     yield self.values[part]
                 elif part:
                     yield (TEXT,
